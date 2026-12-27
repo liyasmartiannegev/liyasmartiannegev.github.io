@@ -352,6 +352,15 @@ background-repeat: no-repeat;
   background: rgb(232, 229, 255);
   outline-offset: 4px;
   box-shadow: 0 0 15px rgb(158, 255, 187), inset 0 0 20px rgba(255,255,255,0.2);
+    outline: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(117,40,194) 0 5px, transparent 5px 7px),
+    repeating-linear-gradient(90deg, rgb(117,40,194) 0 5px, transparent 5px 7px),
+    repeating-linear-gradient(0deg, rgb(117,40,194) 0 5px, transparent 5px 7px),
+    repeating-linear-gradient(0deg, rgb(117,40,194) 0 5px, transparent 5px 7px);
+background-position: top, bottom, left, right;
+background-size: 100% 2px, 100% 2px, 2px 100%, 2px 100%;
+background-repeat: no-repeat;
   padding: 35px;
 
   justify-content: center;
