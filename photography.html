@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LMN - Photography</title>
+<link rel="icon" href="lmn-logo.png" sizes="32x32" type="image/png">
+
+<style>
+  body {
+    font-family: 'Times New Roman', 'Gabriola', serif;
+    background: radial-gradient(circle, rgb(200, 255, 210) 10%, rgb(232, 229, 255) 70%);
+    color: rgb(35, 130, 99);
+    text-align: center;
+    margin: 0;
+  }
+
+
+.page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle, rgb(200, 255, 210) 10%, rgb(232, 229, 255) 70%);
+}
+
+.content {
+  margin-left: 200px;
+}
+
+.header-container {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 8px solid rgb(117, 40, 194);
+  border-image: radial-gradient(circle, rgb(200, 255, 210), rgb(232, 229, 255));
+  border-image-slice: 1;
+}
+
+.header-container:hover {
+  background: rgb(166, 252, 215);
+}
+
+.header-container a {
+  text-decoration: none;
+}
+
+.site-title {
+  text-align: center;
+  font-size: 84px;
+  color: rgb(117, 40, 194);
+  line-height: 0.8;
+  margin: 0;
+}
+
+.sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  background: rgb(232, 229, 255);
+  border-right: 1px solid rgb(35, 130, 99);
+  padding-top: 110px;
+  text-align: center;
+  font-weight: bold;
+  height: auto;
+  bottom: 0;
+}
+
+.sidebar a {
+  display: block;
+  margin: 10px 10px;
+  padding: 10px;
+  font-size: 18px;
+  background: white;
+  border: 1px solid rgb(35, 130, 99);
+  text-decoration: none;
+  color: rgb(117, 40, 194);
+}
+
+.sidebar a:hover {
+  background: rgb(166, 252, 215);
+}
+
+.sidebar-copyright {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  color: rgb(117, 40, 194);
+}
+
+.additional-text {
+  margin-top: 20px;
+  width: calc(100vw - 320px);
+  margin-left: 0px;
+  font-size: 20px;         
+  color: rgb(35, 130, 99);          
+  font-family: 'Times New Roman', 'Gabriola', serif;
+  text-align: center;      
+  padding: 15px; 
+  font-weight: bold;          
+}
+
+.photography-section {
+  padding: 20px;
+  padding-bottom: 120px;
+}
+
+.photography-section h2 {
+  font-size: 40px; 
+  color: rgb(35, 130, 99); 
+  font-style: italic;
+  font-weight: bold; 
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.photo-item {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px double rgb(7, 206, 152);
+  background: white;
+  box-sizing: border-box;
+  transition: none;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: none;
+}
+
+.photo-item:hover {
+  background: rgb(126, 109, 255); 
+  transform: none;
+}
+
+
+.photo-item:hover img {
+  opacity: 0.55;
+}
+
+.photo-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(225, 255, 242, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.photo-overlay.open {
+  display: flex;
+}
+
+.photo-popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  max-height: 90vh;
+  width: 90%;
+  padding: 22px;
+  box-sizing: border-box;
+  background: rgb(232, 229, 255);
+  border: 6px double rgb(7, 206, 152);
+}
+
+.photo-popup img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border: 3px solid rgb(117, 40, 194);
+}
+
+.photo-details {
+  width: 100%;
+  margin-top: 15px;
+  color: rgb(117, 40, 194);
+  font-size: 22px;
+  text-align: left;
+}
+
+.photo-details p {
+  margin: 5px 0;
+}
+
+.photo-close {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  border: none;
+  background: none;
+  color: rgb(117, 40, 194);
+  font-family: 'Times New Roman', serif;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.photo-close:hover {
+  color: rgb(7, 206, 152);
+}
+
+.photo-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px solid rgb(7, 206, 152);
+  width: 70px;
+  height: 70px;
+  border-radius: 0;
+  font-size: 50px;
+  background: rgba(232, 229, 255, 0.9);
+  color: rgb(117, 40, 194);
+  font-family: 'Times New Roman', serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.photo-nav:hover {
+  background: rgb(166, 252, 215);
+}
+
+.photo-prev { left: max(20px, calc((100% - 990px) / 2 - 65px)); }
+.photo-next { right: max(20px, calc((100% - 990px) / 2 - 65px)); }
+
+@media (max-width: 900px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .content {
+    margin-left: 0;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-title {
+    font-size: 42px;
+  }
+
+  .photography-section h2 {
+    font-size: 56px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+  <div class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="papers.html">Papers</a>
+    <a href="photography.html">Negev Photography</a>
+    <a href="interactive-map.html">Interactive Negev</a>
+    <p class="sidebar-copyright">© Liya's Martian Negev</p>
+  </div>
+
+
+  <div class="content">
+    <div class="header-container">
+      <a href="index.html">
+        <h1 class="site-title">Liya's Martian Negev</h1>
+      </a>
+    </div>
+
+    <div class="photography-section">
+      <h2>Negev Photography</h2>
+
+      <div class="photo-grid">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo1.jpg" alt="Photo 1">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo2.jpg" alt="Photo 2">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo3.jpg" alt="Photo 3">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo4.jpg" alt="Photo 4">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo5.jpg" alt="Photo 5">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo6.jpg" alt="Photo 6">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo7.jpg" alt="Photo 7">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo8.jpg" alt="Photo 8">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo9.jpg" alt="Photo 9">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo10.jpg" alt="Photo 10">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo11.jpg" alt="Photo 11">
+        </div>
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+          <img src="negevphotos/photo12.jpg" alt="Photo 12">
+        </div>
+      </div>
+      <div class="additional-text">
+  <p>*These photos are published exclusively on LMN, please cite them appropriately.*</p>
+</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="photo-overlay" id="photoOverlay">
+  <button class="photo-nav photo-prev" id="photoPrev" aria-label="Previous photo">‹</button>
+  <button class="photo-nav photo-next" id="photoNext" aria-label="Next photo">›</button>
+  <div class="photo-popup">
+    <button class="photo-close" id="photoClose">&times;</button>
+    <img id="popupImage" src="" alt="">
+    <div class="photo-details">
+      <p id="popupDate"></p>
+      <p id="popupLocation"></p>
+      <p id="popupDescription"></p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const photoItems = document.querySelectorAll('.photo-item');
+const overlay = document.getElementById('photoOverlay');
+const popupImage = document.getElementById('popupImage');
+const popupDate = document.getElementById('popupDate');
+const popupLocation = document.getElementById('popupLocation');
+const popupDescription = document.getElementById('popupDescription');
+const closeButton = document.getElementById('photoClose');
+const prevButton = document.getElementById('photoPrev');
+const nextButton = document.getElementById('photoNext');
+
+let currentPhotoIndex = 0;
+
+function showPhoto(index) {
+  currentPhotoIndex = (index + photoItems.length) % photoItems.length;
+
+  const photo = photoItems[currentPhotoIndex];
+  const image = photo.querySelector('img');
+
+  popupImage.src = image.src;
+  popupImage.alt = image.alt;
+  popupDate.textContent = 'Date: ' + photo.dataset.date;
+  popupLocation.textContent = 'Location: ' + photo.dataset.location;
+  popupDescription.textContent = 'Description: ' + photo.dataset.description;
+}
+
+photoItems.forEach((photo, index) => {
+  photo.addEventListener('click', () => {
+    showPhoto(index);
+    overlay.classList.add('open');
+  });
+});
+
+prevButton.addEventListener('click', () => {
+  showPhoto(currentPhotoIndex - 1);
+});
+
+nextButton.addEventListener('click', () => {
+  showPhoto(currentPhotoIndex + 1);
+});
+
+function closePhoto() {
+  overlay.classList.remove('open');
+}
+
+closeButton.addEventListener('click', closePhoto);
+
+overlay.addEventListener('click', event => {
+  if (event.target === overlay) {
+    closePhoto();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (!overlay.classList.contains('open')) return;
+
+  if (event.key === 'Escape') {
+    closePhoto();
+  }
+
+  if (event.key === 'ArrowLeft') {
+    showPhoto(currentPhotoIndex - 1);
+  }
+
+  if (event.key === 'ArrowRight') {
+    showPhoto(currentPhotoIndex + 1);
+  }
+});
+</script>
+</body>
+</html>
+
+
+
