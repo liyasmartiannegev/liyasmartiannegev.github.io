@@ -181,6 +181,7 @@
   box-sizing: border-box;
   background: rgb(232, 229, 255);
   border: 6px double rgb(7, 206, 152);
+  overflow-y: auto;
 }
 
 .photo-popup img {
@@ -299,40 +300,40 @@
 
 
       <div class="photo-grid">
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo1.jpg" alt="Photo 1">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo2.jpg" alt="Photo 2">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo3.jpg" alt="Photo 3">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo4.jpg" alt="Photo 4">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo5.jpg" alt="Photo 5">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo6.jpg" alt="Photo 6">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo7.jpg" alt="Photo 7">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo8.jpg" alt="Photo 8">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo9.jpg" alt="Photo 9">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo10.jpg" alt="Photo 10">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo11.jpg" alt="Photo 11">
         </div>
-        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description">
+        <div class="photo-item" data-date="Date" data-location="Location" data-description="Description" data-camera="Camera">
           <img src="negevphotos/photo12.jpg" alt="Photo 12">
         </div>
       </div>
@@ -354,6 +355,7 @@
       <p id="popupDate"></p>
       <p id="popupLocation"></p>
       <p id="popupDescription"></p>
+      <p id="popupCamera"></p>
     </div>
   </div>
 </div>
@@ -366,6 +368,7 @@ const popupImage = document.getElementById('popupImage');
 const popupDate = document.getElementById('popupDate');
 const popupLocation = document.getElementById('popupLocation');
 const popupDescription = document.getElementById('popupDescription');
+const popupCamera = document.getElementById('popupCamera');
 const closeButton = document.getElementById('photoClose');
 const prevButton = document.getElementById('photoPrev');
 const nextButton = document.getElementById('photoNext');
@@ -383,6 +386,7 @@ function showPhoto(index) {
   popupDate.textContent = 'Date: ' + photo.dataset.date;
   popupLocation.textContent = 'Location: ' + photo.dataset.location;
   popupDescription.textContent = 'Description: ' + photo.dataset.description;
+  popupCamera.textContent = 'Camera: ' + photo.dataset.camera;
 }
 
 photoItems.forEach((photo, index) => {
